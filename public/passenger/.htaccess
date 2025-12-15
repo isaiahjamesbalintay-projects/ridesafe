@@ -1,0 +1,2 @@
+# Deny direct directory listing if using Apache
+Options -Indexes

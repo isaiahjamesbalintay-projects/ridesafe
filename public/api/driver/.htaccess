@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# Handle /api/driver/bookings/{id} requests
+RewriteRule ^bookings/(\d+)/?$ bookings.php [L,QSA]
+
+# Handle /api/driver/bookings requests
+RewriteRule ^bookings/?$ bookings.php [L,QSA]
+
+# Prevent direct access to PHP files
+RewriteCond %{THE_REQUEST} \.php[?/\s] [NC]
+RewriteRule ^(.*)$ - [F]
